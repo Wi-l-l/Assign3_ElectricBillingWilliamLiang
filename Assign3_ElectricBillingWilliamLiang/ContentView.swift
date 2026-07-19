@@ -9,8 +9,26 @@ import SwiftUI
 
 struct ContentView: View {
     //State of pricing toggle
-    @State private var isTieredPricing = false;
+    @State private var isTieredPricing = false
     
+    var body: some View {
+        Form{
+            Toggle("Tiered Pricing?", isOn: $isTieredPricing)
+            
+            if (isTieredPricing)
+            {
+                tieredPricingView()
+            }
+            else
+            {
+                timeOfUsePricingView()
+            }
+        }
+    }
+}
+
+//time-of-use pricing view
+struct timeOfUsePricingView: View {
     //State of user entry fields
     @State private var onPeakUseAmt: String = ""
     @State private var offPeakUseAmt: String = ""
@@ -20,8 +38,6 @@ struct ContentView: View {
     private let onPeakRate: Double = 0.203
     private let offPeakRate: Double = 0.098
     private let midPeakRate: Double = 0.157
-    
-    //
     
     //Calculate consumption charges
     private var onPeakCharge: Double
@@ -44,6 +60,7 @@ struct ContentView: View {
         onPeakCharge + offPeakCharge + midPeakCharge
     }
     
+    //Calculate Regulatory charges
     private var provincialRebate: Double
     {
         totalConsumptionCharge * 0.131
@@ -59,44 +76,51 @@ struct ContentView: View {
         hST - provincialRebate
     }
     
+    private var netBillAmt: Double
+    {
+        totalConsumptionCharge + totalRegulatoryCharge
+    }
     
     var body: some View {
-        Form{
-            Toggle("Tiered Pricing?", isOn: $isTieredPricing)
-            
-            Section("Usage Details")
-            {
-                TextField("On peak usage", text: $onPeakUseAmt)
-                TextField("Off peak usage", text: $offPeakUseAmt)
-                TextField("Mid peak usage", text: $midPeakUseAmt)
-            }
-            
-            Section("Consumption Charges")
-            {
-                //on-peak, off-peak, mid-peak, total
-                Text("On-peak charges: $\(onPeakCharge, specifier: "%.2f")")
-                Text("Off-peak charges: $\(offPeakCharge, specifier: "%.2f")")
-                Text("Mid-peak charges: $\(midPeakCharge, specifier: "%.2f")")
-                Text("Total consumption charges: $\(totalConsumptionCharge, specifier: "%.2f")")
-                    .foregroundStyle(Color.blue)
-            }
-            
-            Section("Regulatory Charges")
-            {
-                //provincial rebate(13.1%), HST (13% of Charges - Rebate), total
-                Text("Provincial rebate (13.1%): $\(provincialRebate, specifier: "%.2f")")
-                Text("HST (13% of Charges - Rebate): $\(hST, specifier: "%.2f")")
-                Text("Total Regulatory Charges: $0.00")
-                    .foregroundStyle(Color.blue)
-            }
-            
-            Section("Bill Amount")
-            {
-                //net bill
-                Text("Net Bill Amount: $0.00")
-                    .foregroundStyle(Color.red)
-            }
+        Section("Usage Details")
+        {
+            TextField("On peak usage", text: $onPeakUseAmt)
+            TextField("Off peak usage", text: $offPeakUseAmt)
+            TextField("Mid peak usage", text: $midPeakUseAmt)
         }
+            
+        Section("Consumption Charges")
+        {
+            //on-peak, off-peak, mid-peak, total
+            Text("On-peak charges: $\(onPeakCharge, specifier: "%.2f")")
+            Text("Off-peak charges: $\(offPeakCharge, specifier: "%.2f")")
+            Text("Mid-peak charges: $\(midPeakCharge, specifier: "%.2f")")
+            Text("Total consumption charges: $\(totalConsumptionCharge, specifier: "%.2f")")
+                    .foregroundStyle(Color.blue)
+            }
+            
+        Section("Regulatory Charges")
+        {
+            //provincial rebate(13.1%), HST (13% of Charges - Rebate), total
+            Text("Provincial rebate (13.1%): $\(provincialRebate, specifier: "%.2f")")
+            Text("HST (13% of Charges - Rebate): $\(hST, specifier: "%.2f")")
+            Text("Total Regulatory Charges: $\(totalRegulatoryCharge, specifier: "%.2f")")
+                .foregroundStyle(Color.blue)
+        }
+            
+        Section("Bill Amount")
+        {
+            //net bill
+            Text("Net Bill Amount: $\(netBillAmt, specifier: "%.2f")")
+                .foregroundStyle(Color.red)
+        }
+    }
+}
+
+//tiered pricing view
+struct tieredPricingView: View {
+    var body: some View {
+        //
     }
 }
 
