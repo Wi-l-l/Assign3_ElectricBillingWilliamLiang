@@ -3,6 +3,7 @@
 //  Assign3_ElectricBillingWilliamLiang
 //
 //  Created by William Liang on 2026-07-14.
+//  Student ID: 991 830 711
 //
 
 import SwiftUI
@@ -69,7 +70,7 @@ struct timeOfUsePricingView: View {
     
     private var hST: Double
     {
-        (totalConsumptionCharge * 0.13) - provincialRebate
+        (totalConsumptionCharge - provincialRebate) * 0.13
     }
     
     private var totalRegulatoryCharge: Double
@@ -92,28 +93,70 @@ struct timeOfUsePricingView: View {
             
         Section("CONSUMPTION CHARGES")
         {
-            //on-peak, off-peak, mid-peak, total
-            Text("On-peak charges: $\(onPeakCharge, specifier: "%.2f")")
-            Text("Off-peak charges: $\(offPeakCharge, specifier: "%.2f")")
-            Text("Mid-peak charges: $\(midPeakCharge, specifier: "%.2f")")
-            Text("Total consumption charges: $\(totalConsumptionCharge, specifier: "%.2f")")
-                    .foregroundStyle(Color.blue)
+            HStack
+            {
+                Text("On-peak charges:")
+                Spacer()
+                Text("$\(onPeakCharge, specifier: "%.2f")")
             }
+            
+            HStack
+            {
+                Text("Off-peak charges:")
+                Spacer()
+                Text("$\(offPeakCharge, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("Mid-peak charges:")
+                Spacer()
+                Text("$\(midPeakCharge, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("Total consumption charges:")
+                Spacer()
+                Text("$\(totalConsumptionCharge, specifier: "%.2f")")
+            }
+            .foregroundStyle(Color.blue)
+        }
             
         Section("REGULATORY CHARGES")
         {
-            //provincial rebate(13.1%), HST (13% of Charges - Rebate), total
-            Text("Provincial rebate (13.1%): $\(provincialRebate, specifier: "%.2f")")
-            Text("HST (13% of Charges - Rebate): $\(hST, specifier: "%.2f")")
-            Text("Total Regulatory Charges: $\(totalRegulatoryCharge, specifier: "%.2f")")
-                .foregroundStyle(Color.blue)
+            HStack
+            {
+                Text("Provincial rebate (13.1%):")
+                Spacer()
+                Text("$\(provincialRebate, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("HST (13% of Charges - Rebate):")
+                Spacer()
+                Text("$\(hST, specifier: "%.2f")")
+            }
+            
+            HStack{
+                Text("Total Regulatory Charges:")
+                Spacer()
+                Text("$\(totalRegulatoryCharge, specifier: "%.2f")")
+            }
+            .foregroundStyle(Color.blue)
         }
             
         Section("BILL AMOUNT")
         {
-            //net bill
-            Text("Net Bill Amount: $\(netBillAmt, specifier: "%.2f")")
-                .foregroundStyle(Color.red)
+            HStack
+            {
+                Text("Net Bill Amount:")
+                Spacer()
+                Text("$\(netBillAmt, specifier: "%.2f")")
+                    
+            }
+            .foregroundStyle(Color.red)
         }
     }
 }
@@ -187,24 +230,63 @@ struct tieredPricingView: View {
         
         Section("CONSUMPTION CHARGES")
         {
-            Text("Tier 1 charges: \(t1Charge, specifier: "%.2f")")
-            Text("Tier 2 charges: \(t2Charge, specifier: "%.2f")")
-            Text("Total consumption charges: $\(totalConsumptionCharges, specifier: "%.2f")")
-                .foregroundStyle(Color.blue)
+            HStack
+            {
+                Text("Tier 1 charges:")
+                Spacer()
+                Text("$\(t1Charge, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("Tier 2 charges:")
+                Spacer()
+                Text("$\(t2Charge, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("Total consumption charges:")
+                Spacer()
+                Text("$\(totalConsumptionCharges, specifier: "%.2f")")
+            }
+            .foregroundStyle(Color.blue)
         }
         
         Section("REGULATORY CHARGES")
         {
-            Text("Provincial Rebate (13.1%): \(provincialRebate, specifier: "%.2f")")
-            Text("HST (13% of Charges - Rebate): \(hST, specifier: "%.2f")")
-            Text("Total regulatory charges: \(totalRegulatoryCharges, specifier: "%.2f")")
-                .foregroundStyle(Color.blue)
+            HStack
+            {
+                Text("Provincial Rebate (13.1%):")
+                Spacer()
+                Text("$\(provincialRebate, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("HST (13% of Charges - Rebate):")
+                Spacer()
+                Text("$\(hST, specifier: "%.2f")")
+            }
+            
+            HStack
+            {
+                Text("Total regulatory charges:")
+                Spacer()
+                Text("$\(totalRegulatoryCharges, specifier: "%.2f")")
+            }
+            .foregroundStyle(Color.blue)
         }
         
         Section("BILL AMOUNT")
         {
-            Text("Net Bill Amount: $\(netBillAmt, specifier: "%.2f")")
-                .foregroundStyle(Color.red)
+            HStack
+            {
+                Text("Net Bill Amount:")
+                Spacer()
+                Text("$\(netBillAmt, specifier: "%.2f")")
+            }
+            .foregroundStyle(Color.red)
         }
     }
 }
